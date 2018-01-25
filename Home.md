@@ -17,7 +17,6 @@ following are needed:
 * Exits are processed automatically if they are not challenged successfully
 * Perhaps the owner of subchain posts the solution also
 * Challenging the new state. Starts verification game
-* 
+* Transactions needed for verification game
 
-To calculate balances, the task will need all child chain balances as inputs.
-
+To calculate balances, the task will need all child chain balances as input. The task just has to check that these balances match with subchain balance hashes in the chain.
