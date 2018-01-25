@@ -31,8 +31,17 @@ Assume that we have a chain that can have subchains as described above, and in a
 
 Perhaps it is a good invariant that all the smart contracts in the parent chain are also deployed to the child chains.
 
-How to detect if a child chain has sent invalid data? The authority of the parent chain must confirm them. This authority does not necessarily have resources to check them all, though. Perhaps there should be some kind of staking system? Probably won't work because of data availability. The messaging just has to be slow so that corruption will be detected.
+We can use the method from https://medium.com/@chriseth/token-contracts-on-plasma-or-a-tale-about-local-and-global-invariants-e37fadba150 to limit damages from corrupted child chains.
 
-If a child chain was corrupted, it will be restarted from a confirmed checkpoint.
+There are three kinds of messages that the smart contract can receive:
+* Normal message from user transaction
+* Message from the parent chain
+* Message from the child chain
 
+The smart contract can also send messages to the parent chain or child chains. Then it can also wait for messages, this will block the smart contract execution.
+
+## More conservative approach
+
+How to detect if a child chain has sent invalid data? The authority of the parent chain must confirm them. This authority does not necessarily have resources to check them all, though. Perhaps there should be some kind of staking system? Probably won't work because of data availability. The messaging just has to be slow so that corruption will be detected. (Still has the problem that authority of the parent chain is responsible for checking all child chains.)
+If a child chain was corrupted, it can be restarted from a confirmed checkpoint.
 
